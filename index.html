@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Szkolenia Podologiczne – Podomaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500;1,600&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --primary-light: #2d5fa6;
+    --primary-pale: #eef3fb;
+    --accent: #4a9ab5;
+    --accent-light: #e4f3f8;
+    --dark: #0f2240;
+    --text: #1e3a5f;
+    --muted: #6a85a8;
+    --border: #dce8f4;
+    --bg: #f6f9fd;
+    --white: #ffffff;
+    --dot: #cde0f0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: #e2ecf4;
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 30px 16px;
+  }
+
+  .card {
+    background: var(--white);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgba(30,58,95,0.15);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--primary);
+    padding: 34px 28px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:"";
+    position:absolute; top:-50px; right:-70px;
+    width:220px; height:220px; border-radius:50%;
+    background:rgba(255,255,255,0.04);
+  }
+  .hero-eyebrow {
+    color: var(--accent);
+    font-size: 10px; font-weight:700;
+    letter-spacing:4px; text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .hero h1 {
+    font-family:'Cormorant Garamond', serif;
+    color:#fff; font-size:28px; line-height:1.25;
+    font-weight:600; margin-bottom:8px;
+  }
+  .hero h1 em { color:var(--accent); font-style:italic; }
+  .hero-tagline {
+    color:rgba(255,255,255,0.65);
+    font-size:11.5px; letter-spacing:1.5px;
+    text-transform:uppercase; margin-bottom:20px;
+  }
+  .usp-row {
+    display:flex; justify-content:center;
+    gap:8px; flex-wrap:wrap; margin-bottom:26px;
+  }
+  .usp-pill {
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#fff; font-size:11px; font-weight:600;
+    padding:5px 12px; border-radius:30px;
+    display:flex; align-items:center; gap:5px;
+  }
+
+  /* ── NAME STRIP ── */
+  .name-strip {
+    background: var(--accent);
+    padding:14px 28px 16px;
+    display:flex; flex-direction:column;
+    align-items:center; text-align:center; gap:3px;
+  }
+  .nb-name {
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px; font-weight:700; color:#fff;
+  }
+  .nb-role {
+    font-size:10.5px; color:rgba(255,255,255,0.85);
+    letter-spacing:0.3px;
+  }
+  .nb-diploma {
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.3);
+    color:#fff; font-size:10px; font-weight:700;
+    letter-spacing:0.5px;
+    padding:4px 13px; border-radius:20px;
+    display:inline-flex; align-items:center; gap:4px;
+    margin-top:7px;
+  }
+
+  /* ── INTRO BANNER ── */
+  .intro {
+    background:var(--accent-light);
+    border-left:4px solid var(--accent);
+    margin:22px 22px 0;
+    border-radius:0 8px 8px 0;
+    padding:14px 18px;
+  }
+  .intro-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size:16px; font-weight:600;
+    color:var(--primary); margin-bottom:5px;
+  }
+  .intro-text {
+    font-size:12px; color:var(--muted); line-height:1.6;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding:22px 22px; border-bottom:1px solid var(--border); }
+
+  .sec-title {
+    font-size:9.5px; font-weight:800;
+    letter-spacing:3px; text-transform:uppercase;
+    color:var(--primary);
+    margin-bottom:16px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .sec-title::after {
+    content:""; flex:1; height:1px; background:var(--border);
+  }
+
+  /* ── TRAINING CARDS ── */
+  .col-wrap {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:12px; margin-bottom:12px;
+  }
+  .col-day-label {
+    font-size:9px; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:8px;
+    padding-bottom:5px; border-bottom:2px solid var(--border);
+    color:var(--muted);
+  }
+  .col-day-label.hi {
+    color:var(--primary); border-color:var(--primary);
+  }
+
+  .tc {
+    background:var(--bg);
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:13px 13px 11px;
+    height:100%;
+  }
+  .tc.hi {
+    background:var(--primary-pale);
+    border-color:var(--primary-light);
+  }
+
+  .dpill {
+    display:inline-flex; align-items:center; gap:3px;
+    font-size:9.5px; font-weight:800; letter-spacing:0.5px;
+    padding:3px 10px; border-radius:20px; margin-bottom:8px;
+  }
+  .dpill.blue { background:var(--primary); color:#fff; }
+  .dpill.teal { background:var(--accent); color:#fff; }
+  .dpill.dark { background:var(--dark); color:var(--accent); border:1px solid rgba(255,255,255,0.1); }
+
+  .tc-name {
+    font-family:'Cormorant Garamond', serif;
+    font-size:14.5px; font-weight:600;
+    color:var(--dark); line-height:1.35; margin-bottom:5px;
+  }
+  .tc-desc {
+    font-size:11px; color:var(--muted);
+    line-height:1.55; margin-bottom:8px;
+  }
+  .tc-tag {
+    font-size:9.5px; font-weight:700;
+    color:var(--primary); background:#fff;
+    border:1px solid var(--primary-light);
+    border-radius:20px; padding:2px 9px;
+    display:inline-block;
+  }
+  .tc.hi .tc-tag { background:var(--primary-pale); }
+
+  /* Premium */
+  .tc.premium {
+    background:var(--dark); border-color:var(--dark);
+    display:flex; align-items:flex-start; gap:14px; height:auto;
+  }
+  .tc.premium .tc-name { color:#fff; }
+  .tc.premium .tc-desc { color:rgba(255,255,255,0.55); }
+  .tc.premium .tc-tag {
+    color:var(--accent); border-color:var(--accent); background:transparent;
+  }
+  .pico { font-size:28px; min-width:34px; padding-top:6px; }
+
+  /* ── CO ZYSKUJESZ ── */
+  .gains-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  }
+  .gain {
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px; padding:11px 13px;
+    display:flex; align-items:flex-start; gap:9px;
+  }
+  .gain-ico { font-size:18px; line-height:1; min-width:22px; margin-top:1px; }
+  .gain-title {
+    font-size:11.5px; font-weight:700; color:var(--primary); margin-bottom:2px;
+  }
+  .gain-sub { font-size:10px; color:var(--muted); line-height:1.4; }
+
+  /* ── DLACZEGO ── */
+  .why-list { display:flex; flex-direction:column; gap:9px; }
+  .why-item {
+    display:flex; align-items:flex-start; gap:10px;
+    padding:10px 14px;
+    border-radius:8px;
+    background:var(--bg);
+    border:1px solid var(--border);
+  }
+  .why-num {
+    min-width:22px; height:22px;
+    background:var(--accent); color:#fff;
+    border-radius:50%; font-size:11px; font-weight:800;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px;
+  }
+  .why-body { font-size:12.5px; color:var(--text); line-height:1.5; }
+  .why-body strong { color:var(--primary); }
+
+  /* ── CTA ── */
+  .cta {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+    padding:26px 28px 22px;
+    text-align:center;
+  }
+  .cta-h {
+    font-family:'Cormorant Garamond', serif;
+    color:#fff; font-size:26px; font-weight:600; margin-bottom:5px;
+  }
+  .cta-sub {
+    color:rgba(255,255,255,0.5);
+    font-size:11.5px; margin-bottom:20px; line-height:1.5;
+  }
+  .cta-btn {
+    display:inline-block;
+    background:var(--accent); color:#fff;
+    font-size:11px; font-weight:800;
+    letter-spacing:1.5px; text-transform:uppercase;
+    padding:12px 28px; border-radius:30px;
+    margin-bottom:16px;
+  }
+  .c-row {
+    display:flex; align-items:center;
+    justify-content:center; gap:7px;
+    color:rgba(255,255,255,0.7);
+    font-size:12.5px; margin-bottom:5px; font-weight:500;
+  }
+  .c-row strong { color:#fff; font-weight:700; }
+  .foot {
+    color:rgba(255,255,255,0.28);
+    font-size:10px; margin-top:14px; font-style:italic;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Szkolenia podologiczne z dojazdem</div>
+    <h1>Rozwijaj swój gabinet —<br><em>ja przyjeżdżam do Ciebie</em></h1>
+    <p class="hero-tagline">Nauka w Twoim miejscu · W Twoim tempie · Na Twoich zasadach</p>
+    <div class="usp-row">
+      <div class="usp-pill">🚗 Dojazd do uczestnika</div>
+      <div class="usp-pill">✨ Program pod Twoje potrzeby</div>
+      <div class="usp-pill">👥 Indywidualnie lub grupowo</div>
+    </div>
+  </div>
+
+  <!-- NAME STRIP -->
+  <div class="name-strip">
+    <span class="nb-name">Viktoria Prudyvus</span>
+    <span class="nb-role">Dyplomowany podolog · Trener · Nauczyciel Szkoły Cosinus · Właścicielka gabinetu Podomaster</span>
+    <span class="nb-diploma">🎓 Dyplomowany Podolog</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-title">Nie wychodź z gabinetu — przywiozę wiedzę do Ciebie</div>
+    <div class="intro-text">Każde szkolenie jest inne, bo każdy ma inne cele. Zamiast kursów masowych — konkretna wiedza, którą od razu wdrożysz u siebie. Uczysz się na własnym sprzęcie, w znajomym otoczeniu i we własnym tempie.</div>
+  </div>
+
+  <!-- SZKOLENIA -->
+  <div class="section">
+    <div class="sec-title">Co oferuję</div>
+
+    <div class="col-wrap">
+      <div>
+        <div class="col-day-label hi">2-dniowe</div>
+        <div class="tc hi">
+          <div class="dpill blue">2 dni</div>
+          <div class="tc-name">Pedicure Podologiczny Podstawowy</div>
+          <div class="tc-desc">Praca z paznokciem, skórą stopy i narzędziami. Solidna baza do pewnej pracy w gabinecie.</div>
+          <span class="tc-tag">Grupowo lub indywidualnie</span>
+        </div>
+      </div>
+      <div>
+        <div class="col-day-label hi">2-dniowe</div>
+        <div class="tc hi">
+          <div class="dpill blue">2 dni</div>
+          <div class="tc-name">Pedicure Podologiczny Rozszerzony + Klamra Tytanowa</div>
+          <div class="tc-desc">Szerszy zakres technik wraz z aplikacją klamry tytanowej — dla tych, którzy chcą więcej.</div>
+          <span class="tc-tag">Grupowo lub indywidualnie</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-wrap">
+      <div>
+        <div class="col-day-label">1-dniowe</div>
+        <div class="tc">
+          <div class="dpill teal">1 dzień</div>
+          <div class="tc-name">Terapia Wrastających Paznokci + Klamra Tytanowa</div>
+          <div class="tc-desc">Intensywny dzień — od diagnozy do skutecznej korekty. Praca na kliencie.</div>
+          <span class="tc-tag">Grupowo lub indywidualnie</span>
+        </div>
+      </div>
+      <div>
+        <div class="col-day-label">2-dniowe</div>
+        <div class="tc">
+          <div class="dpill teal">2 dni</div>
+          <div class="tc-name">Pedicure Kombinowany z Elementami Podologii + Pododysk</div>
+          <div class="tc-desc">Stylizacja połączona z podologią i pracą narzędziem Pododysk — kompleksowa opieka nad klientem.</div>
+          <span class="tc-tag">Grupowo lub indywidualnie</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tc premium">
+      <div class="pico">⭐</div>
+      <div style="flex:1">
+        <div class="dpill dark">1–2 dni · Premium</div>
+        <div class="tc-name">Szkolenie 1:1 – Podologia na Twoich Zasadach</div>
+        <div class="tc-desc">Tylko Ty i trener. Program układamy razem — od Twoich celów i pytań. Uczysz się dokładnie tego, czego potrzebujesz.</div>
+        <span class="tc-tag">Wyłącznie indywidualnie</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CO ZYSKUJESZ -->
+  <div class="section">
+    <div class="sec-title">Co zyskujesz</div>
+    <div class="gains-grid">
+      <div class="gain">
+        <div class="gain-ico">🧠</div>
+        <div>
+          <div class="gain-title">Pewność w pracy</div>
+          <div class="gain-sub">Techniki, które działają na co dzień</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-ico">💼</div>
+        <div>
+          <div class="gain-title">Mocniejsza oferta</div>
+          <div class="gain-sub">Przyciągasz nowych klientów do gabinetu</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-ico">🔧</div>
+        <div>
+          <div class="gain-title">Nauka na swoim sprzęcie</div>
+          <div class="gain-sub">Zero adaptacji — od razu wdrażasz</div>
+        </div>
+      </div>
+      <div class="gain">
+        <div class="gain-ico">🌿</div>
+        <div>
+          <div class="gain-title">Komfort i spokój</div>
+          <div class="gain-sub">Twoje miejsce, Twój rytm, Twoje tempo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DLACZEGO -->
+  <div class="section">
+    <div class="sec-title">Dlaczego właśnie te szkolenia</div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-num">1</div>
+        <div class="why-body"><strong>Przyjeżdżam tam, gdzie pracujesz</strong> — żadnych wyjazdów, obcego sprzętu ani nowych miejsc. Skupiasz się tylko na nauce.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">2</div>
+        <div class="why-body"><strong>Program dopasowany do Twoich celów</strong> — wybieramy razem tematy, które naprawdę rozwiną Twój gabinet.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">3</div>
+        <div class="why-body"><strong>Uczysz się od dyplomowanego praktyka</strong> — Viktoria łączy codzienną pracę z klientami z doświadczeniem trenera Szkoły Cosinus.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">4</div>
+        <div class="why-body"><strong>Sama lub z zespołem</strong> — wolisz szkolenie solo? A może chcesz rozwinąć całą ekipę? Obie formy są do wyboru.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-h">Gotowa zacząć?</div>
+    <div class="cta-sub">Napisz lub zadzwoń — wspólnie ułożymy program<br>i wybierzemy termin, który Ci odpowiada</div>
+    <div class="cta-btn">📲 Napisz do mnie</div>
+    <div class="c-row">📞 <strong>+48 884 688 823</strong></div>
+    <div class="c-row">📷 <strong>podomaster.torun</strong></div>
+    <div class="c-row">🕐 pon. – sob. &nbsp;08:00 – 20:00</div>
+    <div class="foot">Szkolenie prowadzone przez dyplomowanego podologa i nauczyciela Szkoły Cosinus.</div>
+  </div>
+
+</div>
+</body>
+</html>
